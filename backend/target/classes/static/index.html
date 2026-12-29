@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <title>SmartWallet | Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/styles.css" rel="stylesheet">
+</head>
+<body>
+  <main class="auth-screen" id="auth-screen">
+    <section class="auth-card">
+      <a class="brand auth-brand" href="/" aria-label="SmartWallet home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>smart<span class="brand-light">wallet</span></span>
+      </a>
+      <p class="eyebrow">YOUR FINANCES, IN FOCUS</p>
+      <h1 id="auth-title">Welcome back<span class="heading-dot">.</span></h1>
+      <p class="subheading" id="auth-description">Sign in to see your personal finance dashboard.</p>
+      <form id="auth-form">
+        <div id="auth-name-field" hidden>
+          <label for="auth-name" data-i18n="auth.name">Name</label>
+          <input id="auth-name" name="name" type="text" maxlength="120" autocomplete="name">
+        </div>
+        <label for="auth-email">Email</label>
+        <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <div id="auth-phone-field" hidden>
+          <label for="auth-phone" data-i18n="auth.phone">Phone number</label>
+          <input id="auth-phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" autocomplete="tel">
+        </div>
+        <label for="auth-password">Password</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
+        <p class="auth-hint" id="auth-password-hint" hidden data-i18n="Use at least 8 characters.">Use at least 8 characters.</p>
+        <p class="form-message" id="auth-message" role="alert"></p>
+        <button class="primary-button auth-submit" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-label">New to SmartWallet?</span> <button class="text-button" id="auth-switch" type="button">Create an account</button></p>
+      <div class="connection-notice offline" id="auth-connection-notice" role="status">
+        <span class="notice-indicator"></span>
+        <span id="auth-connection-message">Checking backend connection…</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="SmartWallet home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>smart<span class="brand-light">wallet</span></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" id="overview-link" href="#overview" aria-current="page"><span class="nav-icon"><i class="fa-solid fa-house"></i></span><span data-i18n="nav.overview">Overview</span></a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></span><span data-i18n="nav.transactions">Transactions</span></a>
+        <a class="nav-link" href="#income"><span class="nav-icon"><i class="fa-solid fa-arrow-trend-up"></i></span><span data-i18n="nav.income">Income</span></a>
+        <a class="nav-link" href="#expenses"><span class="nav-icon"><i class="fa-solid fa-arrow-trend-down"></i></span><span data-i18n="nav.expenses">Expenses</span></a>
+        <a class="nav-link" id="savings-link" href="#savings"><span class="nav-icon"><i class="fa-solid fa-piggy-bank"></i></span><span data-i18n="nav.savings">Savings goals</span></a>
+        <a class="nav-link" id="reports-link" href="#reports"><span class="nav-icon"><i class="fa-solid fa-chart-column"></i></span><span data-i18n="nav.reports">Reports</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" id="settings-link" href="#settings"><span class="nav-icon"><i class="fa-solid fa-gear"></i></span><span data-i18n="nav.settings">Settings</span></a>
+        <div class="profile-chip">
+          <div class="avatar">SW</div>
+          <div><strong>Personal account</strong><small id="account-email"></small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="secure-label"><span class="status-dot"></span>Private &amp; secure</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+            <i class="fa-solid fa-sun" aria-hidden="true"></i><span>Light mode</span>
+          </button>
+          <div class="avatar avatar-small">SW</div>
+          <button class="text-button sign-out" id="sign-out" type="button" data-i18n="account.signOut">Sign out</button>
+        </div>
+      </header>
+
+      <section class="page-content" id="overview-page">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR FINANCES, IN FOCUS</p>
+            <h1>Good day<span class="heading-dot">.</span></h1>
+            <p class="subheading">A clear view of your money starts here.</p>
+          </div>
+          <div class="date-pill"><span aria-hidden="true">▦</span> <span id="today-date">Loading date…</span></div>
+        </div>
+
+        <div class="connection-notice" id="connection-notice" role="status">
+          <span class="notice-indicator"></span>
+          <span id="connection-message">Checking backend connection…</span>
+        </div>
+
+        <div class="section-heading">
+          <div><h2>Monthly overview</h2><p>Totals from this month's recorded income and expenses.</p></div>
+          <div class="action-buttons">
+            <button class="secondary-button" id="add-income" type="button">＋ Income</button>
+            <button class="primary-button" id="add-expense" type="button">＋ Expense</button>
+          </div>
+        </div>
+
+        <section class="summary-grid" aria-label="Monthly financial summary">
+          <article class="summary-card featured-card balance-hero">
+            <div class="card-top"><span class="card-label">Available balance</span><span class="metric-icon balance-icon"><i class="fa-solid fa-wallet"></i></span></div>
+            <div class="metric-value" data-summary="balance">—</div>
+            <div class="metric-foot">All recorded activity · Your money, at a glance</div>
+            <span class="hero-orbit hero-orbit-one" aria-hidden="true"></span>
+            <span class="hero-orbit hero-orbit-two" aria-hidden="true"></span>
+          </article>
+          <article class="summary-card">
+            <div class="card-top"><span class="card-label">Total income</span><span class="metric-icon income-icon"><i class="fa-solid fa-arrow-trend-up"></i></span></div>
+            <div class="metric-value" data-summary="monthlyIncome">—</div><div class="metric-foot">This month</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-top"><span class="card-label">Total expenses</span><span class="metric-icon expense-icon"><i class="fa-solid fa-arrow-trend-down"></i></span></div>
+            <div class="metric-value" data-summary="monthlyExpenses">—</div><div class="metric-foot">This month</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-top"><span class="card-label">Saved this month</span><span class="metric-icon savings-icon"><i class="fa-solid fa-piggy-bank"></i></span></div>
+            <div class="metric-value" data-summary="savedThisMonth">—</div><div class="metric-foot">Income minus expenses</div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Spending overview</h2><p>Monthly expense activity</p></div><span class="panel-menu" aria-hidden="true">···</span></div>
+            <div class="category-chart-layout">
+              <div class="chart-container" id="chart-container" hidden>
+                <canvas id="spending-chart" role="img" aria-label="This month's expenses by category"></canvas>
+              </div>
+              <ul class="category-legend" id="spending-legend" aria-label="Spending by category" hidden></ul>
+            </div>
+            <div class="empty-chart" id="chart-empty">
+              <span class="chart-glyph"><i class="fa-solid fa-chart-pie"></i></span>
+              <strong id="chart-empty-title">No expenses this month yet</strong>
+              <span id="chart-empty-description">Add expenses to see your spending by category.</span>
+            </div>
+          </article>
+          <article class="panel limit-panel">
+            <div class="panel-heading"><div><h2>Daily spending limit</h2><p>Keep today's spending on track</p></div><span class="limit-icon">⌁</span></div>
+            <div class="limit-empty">
+              <div class="limit-ring" id="limit-progress-ring" role="progressbar" aria-label="Daily spending limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="limit-progress-value">—</span>
+              </div>
+              <div class="limit-details">
+                <strong id="limit-summary-title">No limit set</strong>
+                <span id="limit-summary-description">Set a daily limit below to track progress.</span>
+              </div>
+            </div>
+            <form id="daily-limit-form" class="limit-settings-form">
+              <label for="daily-limit-amount" data-i18n="overview.dailyLimitAmount">Daily limit (₹)</label>
+              <div class="limit-settings-controls">
+                <input id="daily-limit-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+                <button class="secondary-button" id="save-daily-limit" type="submit" data-i18n="overview.saveLimit">Save limit</button>
+              </div>
+            </form>
+            <p class="form-message" id="daily-limit-message" role="status"></p>
+          </article>
+        </section>
+
+        <section class="dashboard-insights-grid" aria-label="Monthly trends and savings goal">
+          <article class="panel dashboard-trend-panel">
+            <div class="panel-heading"><div><h2>Money in motion</h2><p>Income and spending over the last six months</p></div><i class="fa-solid fa-chart-line insight-icon" aria-hidden="true"></i></div>
+            <div class="dashboard-trend-container" id="dashboard-trend-container" hidden>
+              <canvas id="dashboard-trend-chart" role="img" aria-label="Monthly income and expense trend for six months"></canvas>
+            </div>
+            <div class="empty-chart" id="dashboard-trend-empty">
+              <span class="chart-glyph"><i class="fa-solid fa-chart-line"></i></span>
+              <strong>Your monthly rhythm starts here</strong>
+              <span>Record transactions to see your trend.</span>
+            </div>
+          </article>
+          <article class="panel savings-ring-panel">
+            <div class="panel-heading"><div><h2>A goal in sight</h2><p>Your latest savings goal</p></div><i class="fa-solid fa-bullseye insight-icon" aria-hidden="true"></i></div>
+            <div class="savings-ring-content" id="dashboard-goal-content" hidden>
+              <div class="savings-progress-ring" id="dashboard-goal-ring" role="progressbar" aria-label="Savings goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="dashboard-goal-percent">0%</span>
+              </div>
+              <div class="savings-ring-details">
+                <strong id="dashboard-goal-name"></strong>
+                <span id="dashboard-goal-amounts"></span>
+                <a class="text-link" href="#savings">View all goals <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div class="empty-chart savings-ring-empty" id="dashboard-goal-empty">
+              <span class="chart-glyph"><i class="fa-solid fa-piggy-bank"></i></span>
+              <strong>Give your savings a destination</strong>
+              <span><a class="text-link" href="#savings">Create a savings goal</a></span>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel recent-panel" id="transactions">
+          <div class="panel-heading"><div><h2>Recent transactions</h2><p>Your latest recorded activity</p></div><a class="text-link" href="#transactions">View history <span aria-hidden="true">→</span></a></div>
+          <div class="transaction-empty" id="transaction-empty">Your transactions will show here once you add income or expenses.</div>
+          <div class="transaction-list" id="transaction-list"></div>
+        </section>
+        <footer class="page-footer"><span>SmartWallet</span> <span>·</span> <span data-i18n="Your personal finance workspace">Your personal finance workspace</span></footer>
+      </section>
+      <section class="page-content settings-page" id="settings-page" hidden>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">PERSONALIZE YOUR WORKSPACE</p>
+            <h1><span data-i18n="nav.settings">Settings</span><span class="heading-dot">.</span></h1>
+            <p class="subheading" data-i18n="settings.description">Manage your profile, language, and account.</p>
+          </div>
+        </div>
+        <article class="panel settings-panel settings-section">
+          <div class="panel-heading">
+            <div><h2 data-i18n="settings.profile">Profile</h2><p data-i18n="settings.profileDescription">Your account information.</p></div>
+          </div>
+          <form id="profile-form" class="settings-form">
+            <label for="profile-name" data-i18n="auth.name">Name</label>
+            <input id="profile-name" name="name" type="text" maxlength="120" autocomplete="name" readonly>
+            <label for="profile-email" data-i18n="auth.email">Email</label>
+            <input id="profile-email" name="email" type="email" readonly>
+            <label for="profile-phone" data-i18n="auth.phone">Phone number</label>
+            <input id="profile-phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" autocomplete="tel" required>
+            <p class="form-message" id="profile-message" role="status"></p>
+            <button class="primary-button" id="save-profile" type="submit" data-i18n="settings.saveProfile">Save profile</button>
+          </form>
+        </article>
+        <article class="panel settings-panel settings-section">
+          <div class="panel-heading">
+            <div><h2 data-i18n="settings.language">Language</h2><p data-i18n="settings.languageDescription">Choose the language used across SmartWallet.</p></div>
+          </div>
+          <div class="settings-form">
+            <label for="language-select" data-i18n="settings.language">Language</label>
+            <select id="language-select" name="language">
+              <option value="en">English</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+            </select>
+          </div>
+        </article>
+        <article class="panel settings-panel settings-section">
+          <div class="panel-heading">
+            <div><h2 data-i18n="settings.account">Account</h2><p data-i18n="settings.accountDescription">Sign out of your SmartWallet account.</p></div>
+          </div>
+          <div class="settings-form">
+            <button class="secondary-button" id="settings-sign-out" type="button" data-i18n="account.logOut">Log out</button>
+          </div>
+        </article>
+        <footer class="page-footer"><span>SmartWallet</span> <span>·</span> <span data-i18n="Your personal finance workspace">Your personal finance workspace</span></footer>
+      </section>
+      <section class="page-content savings-page" id="savings-page" hidden>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">PLAN FOR WHAT MATTERS</p>
+            <h1>Savings goals<span class="heading-dot">.</span></h1>
+            <p class="subheading">Set a target, track your savings, and see your progress.</p>
+          </div>
+        </div>
+        <article class="panel savings-form-panel">
+          <div class="panel-heading">
+            <div><h2>Create a savings goal</h2><p>Add your target and current saved amount to get started.</p></div>
+          </div>
+          <form id="savings-goal-form" class="savings-form">
+            <div class="savings-form-grid">
+              <div>
+                <label for="goal-name">Goal name</label>
+                <input id="goal-name" name="name" maxlength="160" placeholder="e.g. Emergency fund" required>
+              </div>
+              <div>
+                <label for="goal-target-amount">Target amount (₹)</label>
+                <input id="goal-target-amount" name="targetAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+              </div>
+              <div>
+                <label for="goal-saved-amount">Already saved (₹)</label>
+                <input id="goal-saved-amount" name="savedAmount" type="number" min="0" step="0.01" inputmode="decimal" value="0" required>
+              </div>
+              <div>
+                <label for="goal-target-date">Target date (optional)</label>
+                <input id="goal-target-date" name="targetDate" type="date">
+              </div>
+            </div>
+            <p class="form-message savings-goal-message" id="savings-goal-message" role="status" hidden></p>
+            <button class="primary-button" id="save-savings-goal" type="submit">＋ Add goal</button>
+          </form>
+        </article>
+        <section class="savings-list-section">
+          <div class="section-heading">
+            <div><h2>Your goals</h2><p>Track how close you are to each target.</p></div>
+          </div>
+          <p class="form-message savings-goal-message" id="savings-load-message" role="alert" hidden></p>
+          <div class="savings-goals-grid" id="savings-goals-list"></div>
+          <div class="empty-chart savings-empty" id="savings-goals-empty">
+            <span class="chart-glyph">◎</span>
+            <strong>No savings goals yet</strong>
+            <span>Create a goal above to start tracking your progress.</span>
+          </div>
+        </section>
+        <footer class="page-footer"><span>SmartWallet</span> <span>·</span> <span data-i18n="Your personal finance workspace">Your personal finance workspace</span></footer>
+      </section>
+      <section class="page-content reports-page" id="reports-page" hidden>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR MONEY, OVER TIME</p>
+            <h1><span data-i18n="nav.reports">Reports</span><span class="heading-dot">.</span></h1>
+            <p class="subheading">Track monthly income, expenses, and spending categories.</p>
+          </div>
+        </div>
+        <div class="report-download-toolbar">
+          <div>
+            <label for="report-month" data-i18n="reports.chooseMonth">Choose a month</label>
+            <input id="report-month" type="month">
+          </div>
+          <button class="primary-button" id="download-report-statement" type="button">
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> <span data-i18n="reports.downloadStatement">Download statement (PDF)</span>
+          </button>
+        </div>
+        <p class="form-message reports-message" id="reports-message" role="alert" hidden></p>
+        <section class="report-summary-cards" aria-label="Selected month totals">
+          <article class="report-summary-card"><span>Income</span><strong id="report-total-income">₹0.00</strong></article>
+          <article class="report-summary-card"><span>Expenses</span><strong id="report-total-expenses">₹0.00</strong></article>
+          <article class="report-summary-card"><span>Savings contribution</span><strong id="report-total-savings">₹0.00</strong></article>
+          <article class="report-summary-card"><span>Closing balance</span><strong id="report-total-balance">₹0.00</strong></article>
+        </section>
+        <div class="report-grid">
+          <article class="panel report-panel">
+            <div class="panel-heading">
+              <div><h2>Income vs expenses</h2><p>Monthly totals · last 6 months</p></div>
+            </div>
+            <div class="report-chart-container" id="monthly-report-container" hidden>
+              <canvas id="monthly-report-chart" role="img" aria-label="Monthly income compared with expenses"></canvas>
+            </div>
+            <div class="empty-chart" id="monthly-report-empty">
+              <span class="chart-glyph">▥</span>
+              <strong>No monthly activity yet</strong>
+              <span>Income and expenses will appear here when recorded.</span>
+            </div>
+          </article>
+          <article class="panel report-panel">
+            <div class="panel-heading">
+              <div><h2>Expenses by category</h2><p id="report-category-period">Selected month</p></div>
+            </div>
+            <div class="report-chart-container" id="category-report-container" hidden>
+              <canvas id="category-report-chart" role="img" aria-label="Current month expenses by category"></canvas>
+            </div>
+            <ul class="category-legend report-category-legend" id="category-report-legend" aria-label="Expense totals by category" hidden></ul>
+            <div class="empty-chart" id="category-report-empty">
+              <span class="chart-glyph">▥</span>
+              <strong>No expenses this month yet</strong>
+              <span>Add expenses to see your category breakdown.</span>
+            </div>
+          </article>
+        </div>
+        <footer class="page-footer"><span>SmartWallet</span> <span>·</span> <span data-i18n="Your personal finance workspace">Your personal finance workspace</span></footer>
+      </section>
+    </main>
+  </div>
+  <dialog class="transaction-dialog" id="transaction-dialog">
+    <form id="transaction-form">
+      <div class="panel-heading">
+        <div><p class="eyebrow">RECORD ACTIVITY</p><h2 id="transaction-title">Add income</h2></div>
+        <button class="dialog-close" id="close-transaction" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="form-fields">
+        <label id="transaction-name-label" for="transaction-name">Source</label>
+        <input id="transaction-name" name="name" maxlength="160" required>
+        <div id="expense-fields" hidden>
+          <span class="category-picker-label" id="transaction-category-label">Category</span>
+          <div class="category-picker" id="category-picker" role="radiogroup" aria-labelledby="transaction-category-label"></div>
+          <select id="transaction-category" name="categoryId" aria-hidden="true" tabindex="-1" hidden></select>
+          <label for="payment-method">Payment method</label>
+          <select id="payment-method" name="paymentMethod" required>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="Bank transfer">Bank transfer</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <label for="transaction-amount">Amount (₹)</label>
+        <input id="transaction-amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+        <label for="transaction-date">Date</label>
+        <input id="transaction-date" name="date" type="date" required>
+        <label for="transaction-notes">Notes (optional)</label>
+        <textarea id="transaction-notes" name="notes" rows="3" maxlength="2000"></textarea>
+      </div>
+      <p class="form-message" id="transaction-message" role="alert"></p>
+      <button class="primary-button auth-submit" id="save-transaction" type="submit">Save transaction</button>
+    </form>
+  </dialog>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" defer></script>
+  <script src="/translations.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
